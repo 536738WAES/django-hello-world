@@ -7,13 +7,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Secret key comes from Heroku's Config Vars. The fallback is for your laptop only.
+# Secret key comes from the host's environment variables. The fallback is for your laptop only.
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
 
-# Off unless DEBUG is set to True. Heroku stays off.
+# Off unless DEBUG is set to True. The live site stays off.
 DEBUG = os.environ.get("DEBUG") == "True"
 
-ALLOWED_HOSTS = [".herokuapp.com", "127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [".onrender.com", ".herokuapp.com", "127.0.0.1", "localhost"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
